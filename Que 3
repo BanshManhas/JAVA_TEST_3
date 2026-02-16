@@ -1,0 +1,44 @@
+import java.io.*;
+
+public class DiaryApp {
+    public void writeNote(String fileName, String note) {
+        try {
+            File file = new File(fileName);
+            if (!file.exists()) {
+                file.createNewFile();
+            }
+            FileWriter fw = new FileWriter(file, true);
+            fw.write(note + "\n");
+            fw.close();
+        } catch (IOException e) {
+            System.out.println("Error: Could not save note.");
+        }
+    }
+
+    public void createBackup(String sourceFile, String backupFile) {
+        try {
+            FileReader fr = new FileReader(sourceFile);
+            FileWriter fw = new FileWriter(backupFile);
+            int ch;
+            while ((ch = fr.read()) != -1) {
+                fw.write(ch);
+            }
+            fr.close();
+            fw.close();
+            System.out.println("Backup created successfully.");
+        } catch (IOException e) {
+            System.out.println("Error: Could not save note.");
+        }
+    }
+
+    public static void main(String[] args) {
+        DiaryApp d = new DiaryApp();
+        String file = "my_diary.txt";
+
+        d.writeNote(file, "Entry 1: Today I started learning Java File I/O.");
+        d.writeNote(file, "Entry 2: It was a bit confusing, but I'm getting the hang of it.");
+        d.writeNote(file, "Entry 3: I successfully created and copied a file!");
+
+        d.createBackup("my_diary.txt", "diary_backup.txt");
+    }
+}
